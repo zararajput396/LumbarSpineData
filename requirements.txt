@@ -1,0 +1,16 @@
+# Run on Google Colab with Python 3.13 and a GPU.
+# Versions used in the study (article, Section 2.13):
+torch==2.14.1
+transformers==5.22.1
+scikit-learn==1.6.1
+numpy==2.4.6
+pandas==2.2.3
+iterative-stratification==0.1.9
+
+# Also used by the notebooks (versions not recorded in the article):
+huggingface_hub
+opencv-python
+Pillow
+matplotlib
+tqdm
+openpyxl
