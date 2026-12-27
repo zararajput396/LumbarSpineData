@@ -1,6 +1,6 @@
 # LumbarSpineData
 
-Data and code for the article **"Modality Contributions in Multilabel Classification of Lumbar Spine Pathologies Using MRI and Radiology Remarks"** by Zara, Huma Tauseef, Shahan Yamin Siddiqui, Abdul Khader Jilani Saudagar, Modhi Al Alshaikh, Muhammad Adnan Khan, and Muhammad Amir Khan (submitted to *Diagnostics*, MDPI).
+Data and code for the article **"Modality Contributions in Multilabel Classification of Lumbar Spine Pathologies Using MRI and Radiology Remarks"** by Zara, Huma Tauseef, Shahan Yamin Siddiqui, Muhammad Adnan Khan, Syed Qamrun Nisa, and Muhammad Amir Khan (submitted to *Diagnostics*, MDPI).
 
 The study asks how much the MRI and the radiologist's remarks each contribute when a model classifies five lumbar-spine findings for each patient. A DINOv3 + BioClinicalBERT fusion model is compared with image-only, text-only, and lexical (keyword and TF-IDF) models on the same patients, and the comparison is repeated in a five-fold patient-level cross-validation.
 
@@ -13,7 +13,7 @@ The dataset is also published on figshare: <https://doi.org/10.6084/m9.figshare.
 | `Data/` | De-identified lumbar-spine MRI images (the same files as the figshare release) | Section 2.1 |
 | `LumbarSpineData_radiology_remarks.csv` | The radiology remark and diagnostic labels of each patient, keyed by `public_id`; see `README_radiology_remarks.txt` | Section 2.1 |
 | `notebooks/File_S1_Analysis_Notebook.ipynb` | Main analysis: data preparation, feature extraction, training, evaluation, and robustness analyses | File S1 |
-| `notebooks/File_S3_Lexical_Baselines_and_Cross_Validation.ipynb` | Keyword and TF-IDF baselines and the five-fold cross-validation, with their printed results | File S3 |
+| `notebooks/File_S2_Lexical_Baselines_and_Cross_Validation.ipynb` | Keyword and TF-IDF baselines and the five-fold cross-validation, with their printed results | File S2 |
 | `results/Table_S1_Split_and_Test_Predictions.csv` | Partition of each of the 435 analysed patients, and the reference labels and model outputs for the 44 test patients | Table S1 |
 | `requirements.txt` | Python packages, with the versions used in the study | Section 2.13 |
 
@@ -51,7 +51,7 @@ Steps:
 1. Copy `Data/` and `LumbarSpineData_radiology_remarks.csv` to your Google Drive.
 2. Open `notebooks/File_S1_Analysis_Notebook.ipynb` in Colab. Its first cell lists the Google Drive paths the notebook uses; change them to your own folders.
 3. Run File S1 from top to bottom. Each section reads the files saved by the sections before it, so run a section within one Colab session.
-4. Run `notebooks/File_S3_Lexical_Baselines_and_Cross_Validation.ipynb`. Part 1 runs on a CPU in a few minutes and reproduces the keyword and TF-IDF results in Table 6. Part 2 needs a GPU and took about four hours in our run; it reproduces Table 13 and Figure 6. Part 2 saves its progress after every model, so if Colab disconnects, run it again and it continues where it stopped.
+4. Run `notebooks/File_S2_Lexical_Baselines_and_Cross_Validation.ipynb`. Part 1 runs on a CPU in a few minutes and reproduces the keyword and TF-IDF results in Table 6. Part 2 needs a GPU and took about four hours in our run; it reproduces Table 13 and Figure 6. Part 2 saves its progress after every model, so if Colab disconnects, run it again and it continues where it stopped.
 
 **Starting from the public files.** The first data-preparation cells of File S1 read the hospital's internal spreadsheet, which also contains hospital identifiers and is therefore not shared. The public remarks file holds the same remarks and labels under `public_id`. To start from the public data, point those cells to `LumbarSpineData_radiology_remarks.csv` and use Table S1 for the analysed patients and their partitions. Some column names may need to be mapped.
 
@@ -74,4 +74,4 @@ The article citation will be added here after publication. Please also cite the 
 
 ## Contact
 
-Muhammad Adnan Khan (corresponding author): adnan@gachon.ac.kr
+Syed Qamrun Nisa (corresponding author): qamrunnisa@mmu.edu.my
